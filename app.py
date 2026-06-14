@@ -14,6 +14,7 @@ os.makedirs(SIGN_DIR, exist_ok=True)
 
 app = Flask(__name__)
 app.secret_key = 'attendance-v32-secret-key-change-later'
+app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024  # 첨부파일 최대 5MB 제한
 
 ADMIN_ID = 'admin'
 ADMIN_PW = '1234'
@@ -169,16 +170,9 @@ def guess_semester(apply_date_text):
 
 
 def run_ocr_if_possible(file_path):
-    ext = os.path.splitext(file_path)[1].lower()
-    if ext not in ['.png', '.jpg', '.jpeg', '.bmp', '.tif', '.tiff']:
-        return 'OCR 생략: 이미지 파일이 아니거나 PDF/HWP 파일입니다.'
-    try:
-        from PIL import Image
-        import pytesseract
-        text = pytesseract.image_to_string(Image.open(file_path), lang='kor+eng')
-        return (text or '').strip() or 'OCR 결과 없음'
-    except Exception as e:
-        return f'OCR 실패: {e}'
+    # Render 무료 플랜 메모리 초과 방지를 위해 OCR 기능을 완전히 비활성화합니다.
+    # 첨부파일은 저장만 하고, 관리자 화면에서 수동 확인하도록 처리합니다.
+    return 'OCR 비활성화: 관리자 수동 확인'
 
 
 def make_auto_check(reason, diagnosis_text, ocr_text):
@@ -318,7 +312,8 @@ def apply():
             attachment_name = f"{uuid.uuid4().hex}_{safe_name}"
             file_path = os.path.join(UPLOAD_DIR, attachment_name)
             file.save(file_path)
-            ocr_text = run_ocr_if_possible(file_path)
+            # OCR은 Render 무료 플랜에서 메모리 초과를 유발할 수 있어 실행하지 않습니다.
+            ocr_text = 'OCR 비활성화: 관리자 수동 확인'
 
         student_sig = save_signature(request.form.get('student_signature'), 'student')
         parent_sig = save_signature(request.form.get('parent_signature'), 'parent')

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출석인정원 V31</title>
+<style>
+body{font-family:'Malgun Gothic',Arial,sans-serif;background:#f5f6f8;margin:0;color:#222}.wrap{max-width:1000px;margin:30px auto;background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0001}a{color:#1f4f99;text-decoration:none}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.btn,button{background:#222;color:white;border:0;border-radius:7px;padding:10px 14px;cursor:pointer}.btn.light{background:#666}.danger{background:#9c2323}input,textarea,select{width:100%;padding:10px;margin:5px 0 14px;border:1px solid #bbb;border-radius:6px;box-sizing:border-box}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:10px;text-align:center}th{background:#f0f0f0}.flash{background:#fff3cd;padding:10px;border:1px solid #ffe69c;border-radius:6px;margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nav a{margin-left:10px}.small{font-size:13px;color:#666}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><h2>출석인정원 V31</h2><div class="nav"><a href="/">홈</a><a href="/logout">로그아웃</a></div></div>
+{% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}<div class="flash">{{m}}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</div></body></html>

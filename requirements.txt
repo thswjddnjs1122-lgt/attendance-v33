@@ -1,0 +1,6 @@
+Flask
+Werkzeug
+openpyxl
+Pillow
+pytesseract
+gunicorn
